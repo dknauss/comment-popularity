@@ -285,6 +285,32 @@ Items 1–3 harden existing behavior and come first. Items 5–7 depend on each 
 - `tests/`
 - `docs/current-metrics.md` (test counts)
 
+## Phase 10: Private Feedback and Grades
+
+Adapted from Boone Gorges's [WP Grade Comments](https://wordpress.org/plugins/wp-grade-comments/) (GPL; credit it in the readme), which lets instructors leave private feedback and grades on posts. Here it serves editorial and teaching sites alike: a comment only the post's author and editors can see, optionally carrying a grade.
+
+### Backlog
+
+1. Add a "Make this comment private" option to the reply form for users who can moderate comments. A private comment, and every reply threaded under it, is visible only to moderators and the post's author: on the front end, in feeds, in REST and comment counts, and in notification email.
+2. Keep private comments out of voting and karma entirely: no vote controls, no score, and no effect on the commenter's karma. This extends Phase 9 item 1 (reject votes on non-public comments).
+3. Optional grade field on a moderator's comment, shown only to moderators and the post's author, even when the comment itself is public.
+4. A post-author view of their private feedback and grades, and a moderator list across posts.
+5. Settings to turn private comments and grades on separately, both off by default.
+
+### Acceptance Criteria
+
+- Default behavior for existing sites is unchanged; nothing appears until enabled.
+- Privacy is enforced server-side on every read path (template, feed, REST, counts, email), with tests for each, not by hiding markup.
+- Private comments can never be voted on, ranked, or counted toward karma.
+- Uninstall removes the privacy and grade meta.
+
+### Likely File Scope
+
+- `inc/class-comment-popularity.php`
+- `inc/templates/voting-system.html`
+- `admin/class-comment-popularity-admin.php`
+- `tests/`
+
 ## Branch Status (Phases 1–5)
 
 The branch status below reflects fork execution scaffolding, not an upstream export queue.
